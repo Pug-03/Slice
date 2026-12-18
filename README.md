@@ -13,14 +13,17 @@
 
 <p align="center">
   <a href="LICENSE"><img alt="MIT" src="https://img.shields.io/badge/license-MIT-green?style=flat-square"></a>
-  <img alt="Claude Code skill" src="https://img.shields.io/badge/Claude%20Code-skill-52525b?style=flat-square">
   <img alt="Conventional Commits" src="https://img.shields.io/badge/commits-conventional-FE5196?style=flat-square">
 </p>
 
 <p align="center">
   <sub>Works with</sub><br>
-  <b>Claude Code</b> · <b>Codex</b> · <b>GitHub Copilot</b> · <b>Cursor</b> · <b>Gemini CLI</b><br>
-  <sub>any agent that supports <a href="https://agentskills.io">Agent Skills</a></sub>
+  <img alt="Claude Code: tested" src="https://img.shields.io/badge/Claude%20Code-tested-2ea043?style=flat-square">
+  <img alt="Codex: should work" src="https://img.shields.io/badge/Codex-should%20work-52525b?style=flat-square">
+  <img alt="GitHub Copilot: should work" src="https://img.shields.io/badge/GitHub%20Copilot-should%20work-52525b?style=flat-square">
+  <img alt="Cursor: should work" src="https://img.shields.io/badge/Cursor-should%20work-52525b?style=flat-square">
+  <img alt="Gemini CLI: should work" src="https://img.shields.io/badge/Gemini%20CLI-should%20work-52525b?style=flat-square"><br>
+  <sub>and any agent that supports <a href="https://agentskills.io">Agent Skills</a></sub>
 </p>
 
 <p align="center">
