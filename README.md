@@ -30,6 +30,7 @@
   <a href="#how-it-works">How it works</a> ·
   <a href="#install">Install</a> ·
   <a href="#use">Use</a> ·
+  <a href="#undo">Undo</a> ·
   <a href="#good-to-know">Good to know</a>
 </p>
 
@@ -49,12 +50,12 @@ Slice reads your conversation instead. Each request you made becomes its own com
   <tr>
     <td width="33%" valign="top"><h4>Zero explaining</h4>Just say <code>git commit and push</code>. Slice already knows how to split.</td>
     <td width="33%" valign="top"><h4>Follows your chat</h4>Groups by what you <i>asked for</i>, not by guessing from filenames.</td>
-    <td width="33%" valign="top"><h4>Splits inside files</h4>One file touched by two requests? Each hunk is staged separately with <code>git add -p</code>.</td>
+    <td width="33%" valign="top"><h4>Splits inside files</h4>One file touched by two requests? A bundled helper stages each hunk separately, no interactive <code>git add -p</code> needed.</td>
   </tr>
   <tr>
-    <td valign="top"><h4>Right-sized</h4>Merges a request with its typo fix. About 2 to 8 commits a session, never dozens.</td>
+    <td valign="top"><h4>Fits your repo</h4>Copies your history's message style. Conventional Commits only when the repo uses them or has no history.</td>
     <td valign="top"><h4>You approve first</h4>See the plan, then answer once. Say "merge 2 and 3" or "split 1" to adjust.</td>
-    <td valign="top"><h4>Safe by default</h4>Never force pushes. Never stages <code>.env</code> files or other secrets.</td>
+    <td valign="top"><h4>Safe by default</h4>Never force pushes or stages secrets. Rebases if the remote moved, warns before pushing to <code>main</code>, and says "undo" to reset a bad split.</td>
   </tr>
 </table>
 
@@ -130,11 +131,34 @@ Anywhere you have uncommitted work, say any of these:
 
 Only want a commit? Say "commit" and Slice asks before pushing.
 
+## Undo
+
+Grouping looks wrong after the commits? Say **"undo"** before pushing. Slice resets to where it started (`git reset --mixed`), your changes stay in the working tree, and it plans again. After a push it offers `git revert` instead of rewriting history.
+
+## Optional: never lose your request history (Claude Code)
+
+Slice reads your conversation to know what you asked. In a long session that gets compacted, the early requests can vanish. Turn on the bundled hook and every prompt you send inside a git repo is saved to `.git/slice/prompts.jsonl`, which lives inside `.git`, so it is never committed or pushed.
+
+Add this to `~/.claude/settings.json`:
+
+```json
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      { "hooks": [{ "type": "command", "command": "python3 ~/.claude/skills/slice/hooks/log_prompt.py" }] }
+    ]
+  }
+}
+```
+
+The hook prints nothing and always exits successfully, so it can't block a prompt. Note that it stores your prompts as plain text on your disk. Delete `.git/slice/` any time to clear it.
+
 ## Good to know
 
-- **It reads your chat.** If the conversation was compacted and history is lost, Slice falls back to grouping by the diff and tells you.
+- **It reads your chat.** If history is lost and the optional hook is off, Slice falls back to grouping by the diff and tells you.
 - **Later requests can overwrite earlier ones.** A file can only be committed once, in its final state. The plan shows where it landed.
-- **Messages are English [Conventional Commits](https://www.conventionalcommits.org/)** (`feat`, `fix`, `style`, `refactor`, ...).
+- **Messages match your repo.** English [Conventional Commits](https://www.conventionalcommits.org/) by default; otherwise the style your history already uses.
+- **Needs `python3`** for the hunk helper. Most macOS and Linux machines have it.
 
 ## Contributing
 
