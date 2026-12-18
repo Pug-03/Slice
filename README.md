@@ -82,7 +82,19 @@ claude ›  1. feat(ui): add dark mode toggle     Header.tsx, theme.css
 
 ## Install
 
-Slice is a standard [Agent Skill](https://agentskills.io): one `SKILL.md` with `name` and `description`, nothing tool-specific. Clone it into your agent's skills folder, then restart the agent.
+Three steps, about a minute. Slice is a standard [Agent Skill](https://agentskills.io): one `SKILL.md` with `name` and `description`, nothing tool-specific.
+
+<p align="center">
+  <img src="docs/steps.svg" width="860" alt="Three install steps: 1 clone Slice into the skills folder, 2 restart your agent, 3 say git commit and push">
+</p>
+
+### 1. Clone it into your agent's skills folder
+
+<p align="center">
+  <img src="docs/install.svg" width="860" alt="Terminal animation of installing Slice: git clone into the skills folder, list the files, restart the agent, then say git commit and push">
+</p>
+
+Pick the line for your agent:
 
 | Agent | Status | Command |
 |---|---|---|
@@ -94,7 +106,15 @@ Slice is a standard [Agent Skill](https://agentskills.io): one `SKILL.md` with `
 
 "Should work" means the tool documents support for the `SKILL.md` standard and reads `~/.agents/skills/`. Skill folders differ between tools and versions, so if your agent doesn't pick Slice up, check where it looks for skills. Test results and reports are welcome.
 
-Slice needs an agent that can see your conversation and run `git`.
+### 2. Restart your agent
+
+Open a new session so it loads the skill. Slice needs an agent that can see your conversation and run `git`.
+
+### 3. Say it
+
+In any repo with uncommitted changes, type `git commit and push`. See [Use](#use).
+
+**Update later:** `git -C ~/.claude/skills/slice pull` (use your agent's folder). **Uninstall:** delete the `slice` folder.
 
 ## Use
 
