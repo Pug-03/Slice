@@ -16,6 +16,12 @@
 </p>
 
 <p align="center">
+  <sub>Works with</sub><br>
+  <b>Claude Code</b> · <b>Codex</b> · <b>GitHub Copilot</b> · <b>Cursor</b> · <b>Gemini CLI</b><br>
+  <sub>any agent that supports <a href="https://agentskills.io">Agent Skills</a></sub>
+</p>
+
+<p align="center">
   <a href="#how-it-works">How it works</a> ·
   <a href="#install">Install</a> ·
   <a href="#use">Use</a> ·
@@ -74,16 +80,19 @@ claude ›  1. feat(ui): add dark mode toggle     Header.tsx, theme.css
 
 ## Install
 
-Slice is a standard [Agent Skill](https://agentskills.io): one `SKILL.md` with `name` and `description`, nothing tool-specific. Clone it into your agent's skills folder:
+Slice is a standard [Agent Skill](https://agentskills.io): one `SKILL.md` with `name` and `description`, nothing tool-specific. Clone it into your agent's skills folder, then restart the agent.
 
-| Agent | Command |
-|---|---|
-| Claude Code | `git clone https://github.com/Pug-03/Slice ~/.claude/skills/slice` |
-| Codex, GitHub Copilot, Cursor, Gemini CLI | `git clone https://github.com/Pug-03/Slice ~/.agents/skills/slice` |
+| Agent | Status | Command |
+|---|---|---|
+| **Claude Code** | Tested | `git clone https://github.com/Pug-03/Slice ~/.claude/skills/slice` |
+| **Codex** | Should work, untested | `git clone https://github.com/Pug-03/Slice ~/.agents/skills/slice` |
+| **GitHub Copilot** | Should work, untested | same as Codex |
+| **Cursor** | Should work, untested | same as Codex |
+| **Gemini CLI** | Should work, untested | same as Codex |
 
-Restart your agent. Done.
+"Should work" means the tool documents support for the `SKILL.md` standard and reads `~/.agents/skills/`. Skill folders differ between tools and versions, so if your agent doesn't pick Slice up, check where it looks for skills. Test results and reports are welcome.
 
-> **Tested on Claude Code.** The other paths come from each tool's skills docs and have not been tested with Slice yet. If one doesn't pick it up, check where your agent looks for skills. Reports welcome.
+Slice needs an agent that can see your conversation and run `git`.
 
 ## Use
 

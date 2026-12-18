@@ -10,6 +10,12 @@
 </p>
 
 <p align="center">
+  <sub>ใช้ได้กับ</sub><br>
+  <b>Claude Code</b> · <b>Codex</b> · <b>GitHub Copilot</b> · <b>Cursor</b> · <b>Gemini CLI</b><br>
+  <sub>และเอเจนต์ใดก็ตามที่รองรับ <a href="https://agentskills.io">Agent Skills</a></sub>
+</p>
+
+<p align="center">
   <a href="README.md">English</a> ·
   <a href="#วิธีทำงาน">วิธีทำงาน</a> ·
   <a href="#ติดตั้ง">ติดตั้ง</a> ·
@@ -60,16 +66,19 @@ claude ›  1. feat(ui): add dark mode toggle     Header.tsx, theme.css
 
 ## ติดตั้ง
 
-Slice เป็น [Agent Skill](https://agentskills.io) มาตรฐาน คือไฟล์ `SKILL.md` เดียวที่มีแค่ `name` กับ `description` ไม่ผูกกับเครื่องมือใด clone ลงโฟลเดอร์สกิลของเอเจนต์ที่ใช้:
+Slice เป็น [Agent Skill](https://agentskills.io) มาตรฐาน คือไฟล์ `SKILL.md` เดียวที่มีแค่ `name` กับ `description` ไม่ผูกกับเครื่องมือใด clone ลงโฟลเดอร์สกิลของเอเจนต์ แล้วรีสตาร์ทเอเจนต์
 
-| เอเจนต์ | คำสั่ง |
-|---|---|
-| Claude Code | `git clone https://github.com/Pug-03/Slice ~/.claude/skills/slice` |
-| Codex, GitHub Copilot, Cursor, Gemini CLI | `git clone https://github.com/Pug-03/Slice ~/.agents/skills/slice` |
+| เอเจนต์ | สถานะ | คำสั่ง |
+|---|---|---|
+| **Claude Code** | ทดสอบแล้ว | `git clone https://github.com/Pug-03/Slice ~/.claude/skills/slice` |
+| **Codex** | น่าจะใช้ได้ ยังไม่ทดสอบ | `git clone https://github.com/Pug-03/Slice ~/.agents/skills/slice` |
+| **GitHub Copilot** | น่าจะใช้ได้ ยังไม่ทดสอบ | เหมือน Codex |
+| **Cursor** | น่าจะใช้ได้ ยังไม่ทดสอบ | เหมือน Codex |
+| **Gemini CLI** | น่าจะใช้ได้ ยังไม่ทดสอบ | เหมือน Codex |
 
-รีสตาร์ทเอเจนต์ เป็นอันเสร็จ
+"น่าจะใช้ได้" คือเครื่องมือนั้นระบุว่ารองรับมาตรฐาน `SKILL.md` และอ่านโฟลเดอร์ `~/.agents/skills/` แต่โฟลเดอร์สกิลต่างกันตามเครื่องมือและเวอร์ชัน ถ้าเอเจนต์ไม่โหลด Slice ให้ตรวจว่ามันอ่านสกิลจากโฟลเดอร์ไหน ยินดีรับผลทดสอบและรายงาน
 
-> **ทดสอบแล้วกับ Claude Code เท่านั้น** ที่อยู่โฟลเดอร์ของตัวอื่นอ้างจากเอกสารของแต่ละเครื่องมือ ยังไม่ได้ทดสอบกับ Slice ถ้าตัวไหนไม่โหลด ให้ตรวจว่าเอเจนต์นั้นอ่านสกิลจากโฟลเดอร์ไหน และแจ้งมาได้
+Slice ต้องใช้เอเจนต์ที่เห็นบทสนทนาของคุณและรัน `git` ได้
 
 ## วิธีใช้
 
