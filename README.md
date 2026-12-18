@@ -27,8 +27,7 @@
   <a href="#how-it-works">How it works</a> ·
   <a href="#install">Install</a> ·
   <a href="#use">Use</a> ·
-  <a href="#good-to-know">Good to know</a> ·
-  <a href="#credits">Credits</a>
+  <a href="#good-to-know">Good to know</a>
 </p>
 
 <p align="center">
@@ -135,10 +134,6 @@ Only want a commit? Say "commit" and Slice asks before pushing.
 ## Contributing
 
 Ideas and issues welcome. The whole skill is one readable file: [`SKILL.md`](SKILL.md).
-
-## Credits
-
-Made by [Pug-03](https://github.com/Pug-03), who also made [DeePer](https://github.com/Pug-03/DeePer) and [AFK Pug](https://github.com/Pug-03/AFK_Pug).
 
 ## License
 
