@@ -6,7 +6,7 @@
 
 <p align="center">
   <b>Stop shipping one giant commit.</b><br>
-  Say <i>"git commit and push"</i> and get one clean commit per thing you asked Claude to do.
+  Say <i>"git commit and push"</i> and get one clean commit per thing you asked your AI agent to do.
 </p>
 
 <p align="center">
@@ -74,11 +74,16 @@ claude ›  1. feat(ui): add dark mode toggle     Header.tsx, theme.css
 
 ## Install
 
-```bash
-git clone https://github.com/Pug-03/Slice ~/.claude/skills/slice
-```
+Slice is a standard [Agent Skill](https://agentskills.io): one `SKILL.md` with `name` and `description`, nothing tool-specific. Clone it into your agent's skills folder:
 
-Restart Claude Code. Done.
+| Agent | Command |
+|---|---|
+| Claude Code | `git clone https://github.com/Pug-03/Slice ~/.claude/skills/slice` |
+| Codex, GitHub Copilot, Cursor, Gemini CLI | `git clone https://github.com/Pug-03/Slice ~/.agents/skills/slice` |
+
+Restart your agent. Done.
+
+> **Tested on Claude Code.** The other paths come from each tool's skills docs and have not been tested with Slice yet. If one doesn't pick it up, check where your agent looks for skills. Reports welcome.
 
 ## Use
 
