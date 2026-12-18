@@ -42,7 +42,7 @@
 
 ## Why Slice
 
-You spend an hour with Claude: add a feature, fix a bug, tweak some styling. Then you say "commit" and everything lands in one commit called `update files`. You can't review it, you can't revert one piece, and the story of your session is gone.
+You spend an hour with your AI agent: add a feature, fix a bug, tweak some styling. Then you say "commit" and everything lands in one commit called `update files`. You can't review it, you can't revert one piece, and the story of your session is gone.
 
 Slice reads your conversation instead. Each request you made becomes its own commit, in the order you asked, holding only what that request changed.
 
@@ -61,15 +61,9 @@ Slice reads your conversation instead. Each request you made becomes its own com
 
 ## How it works
 
-```mermaid
-flowchart LR
-    A["Your requests<br/>in the chat"] --> B["Match files and<br/>hunks to requests"]
-    B --> C["Show the plan<br/>e.g. 3 commits"]
-    C --> D{"You approve?"}
-    D -- "merge / split" --> C
-    D -- yes --> E["git add + commit<br/>in order"]
-    E --> F["git push"]
-```
+<p align="center">
+  <img src="docs/flow.svg" width="860" alt="How Slice works: your requests in the chat, match files and hunks, show the plan, you approve or ask to merge or split, commit in order, push safely">
+</p>
 
 One question, then it commits and pushes. That's the whole interaction:
 
