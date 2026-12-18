@@ -24,7 +24,8 @@ The user wants the git history to replay the conversation: every request they ma
      python3 <this skill's folder>/scripts/stage_hunks.py list  <file>
      python3 <this skill's folder>/scripts/stage_hunks.py stage <file> 1 3
      ```
-     Numbers come from the latest `list`; list again after each stage, since the rest renumber. A brand-new file is one hunk and cannot be split; give it to the request that created it.
+     Numbers come from the latest `list`; list again after each stage, since the rest renumber.
+   - Part of a brand-new file (one diff hunk, so `stage` can't split it): `stage_hunks.py lines <file> 1-12 30-41` stages only those lines, numbered as in `cat -n`. Commit, then the rest shows up as an ordinary diff for later groups.
    - Never `git add -A`, `git add .` or `git commit -a`; they collapse everything back into one commit.
 7. **Verify.** `git status` should be clean apart from what you meant to leave out. Show `git log --oneline <start>..HEAD`.
 8. **Push safely** (only when the user asked to push; if they only asked to commit, ask first):
