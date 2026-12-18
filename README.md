@@ -4,6 +4,8 @@
 
 <h1 align="center">Slice</h1>
 
+<p align="center"><sub>by <a href="https://github.com/Pug-03">Pug-03</a></sub></p>
+
 <p align="center">
   <b>Stop shipping one giant commit.</b><br>
   Say <i>"git commit and push"</i> and get one clean commit per thing you asked your AI agent to do.
@@ -26,7 +28,7 @@
   <a href="#install">Install</a> ·
   <a href="#use">Use</a> ·
   <a href="#good-to-know">Good to know</a> ·
-  <a href="README.th.md">ภาษาไทย</a>
+  <a href="#credits">Credits</a>
 </p>
 
 <p align="center">
@@ -114,6 +116,14 @@ Only want a commit? Say "commit" and Slice asks before pushing.
 
 Ideas and issues welcome. The whole skill is one readable file: [`SKILL.md`](SKILL.md).
 
+## Credits
+
+Made by [Pug-03](https://github.com/Pug-03), who also made [DeePer](https://github.com/Pug-03/DeePer) and [AFK Pug](https://github.com/Pug-03/AFK_Pug).
+
 ## License
 
 [MIT](LICENSE)
+
+---
+
+<p align="center"><sub>© 2026 <a href="https://github.com/Pug-03">Pug-03</a> · Slice is open source under the <a href="LICENSE">MIT License</a>.</sub></p>
