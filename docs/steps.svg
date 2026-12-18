@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="230" viewBox="0 0 860 230" role="img" aria-label="Three install steps: 1 clone Slice into the skills folder, 2 restart your agent, 3 say git commit and push.">
+<rect width="860" height="230" rx="16" fill="#0d1117"/>
+<g transform="translate(20,20)"><rect width="260" height="190" rx="16" fill="#161616" stroke="#30363d"/>
+<circle cx="34" cy="38" r="16" fill="#f2f2f2"/><text x="34" y="44" text-anchor="middle" style="font:700 17px system-ui,sans-serif;fill:#111">1</text>
+<text x="62" y="45" style="font:700 20px system-ui,sans-serif;fill:#f2f2f2">Clone</text>
+<text x="24" y="86" style="font:14px system-ui,sans-serif;fill:#a1a1aa">Put it in your skills folder.</text>
+<rect x="20" y="120" width="220" height="46" rx="10" fill="#0d1117" stroke="#30363d"/>
+<text x="34" y="148" style="font:12px ui-monospace,Menlo,monospace;fill:#e6e6e6"><tspan fill="#8a8a8a">$ </tspan>git clone …/Pug-03/Slice</text></g>
+<text x="290" y="126" text-anchor="middle" style="font:22px system-ui;fill:#52525b">›</text><g transform="translate(300,20)"><rect width="260" height="190" rx="16" fill="#161616" stroke="#30363d"/>
+<circle cx="34" cy="38" r="16" fill="#f2f2f2"/><text x="34" y="44" text-anchor="middle" style="font:700 17px system-ui,sans-serif;fill:#111">2</text>
+<text x="62" y="45" style="font:700 20px system-ui,sans-serif;fill:#f2f2f2">Restart</text>
+<text x="24" y="86" style="font:14px system-ui,sans-serif;fill:#a1a1aa">Open a new session.</text>
+<rect x="20" y="120" width="220" height="46" rx="10" fill="#0d1117" stroke="#30363d"/>
+<text x="34" y="148" style="font:12px ui-monospace,Menlo,monospace;fill:#e6e6e6"><tspan fill="#8a8a8a">$ </tspan>restart your agent</text></g>
+<text x="570" y="126" text-anchor="middle" style="font:22px system-ui;fill:#52525b">›</text><g transform="translate(580,20)"><rect width="260" height="190" rx="16" fill="#161616" stroke="#30363d"/>
+<circle cx="34" cy="38" r="16" fill="#f2f2f2"/><text x="34" y="44" text-anchor="middle" style="font:700 17px system-ui,sans-serif;fill:#111">3</text>
+<text x="62" y="45" style="font:700 20px system-ui,sans-serif;fill:#f2f2f2">Say it</text>
+<text x="24" y="86" style="font:14px system-ui,sans-serif;fill:#a1a1aa">In a repo with changes:</text>
+<rect x="20" y="120" width="220" height="46" rx="10" fill="#0d1117" stroke="#30363d"/>
+<text x="34" y="148" style="font:12px ui-monospace,Menlo,monospace;fill:#e6e6e6"><tspan fill="#8a8a8a">$ </tspan>git commit and push</text></g>
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="360" viewBox="0 0 860 360" role="img" aria-label="Terminal animation of installing Slice: git clone into the skills folder, list the files, restart the agent, then say git commit and push.">
+<style>
+text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:15px;fill:#e6e6e6}
+.d{fill:#8a8a8a} .ok{fill:#4ade80}
+.a{opacity:0;animation-duration:14.0s;animation-iteration-count:infinite;animation-timing-function:linear}
+@keyframes k0{0%,2.85%{opacity:0}2.86%,94.29%{opacity:1}94.69000000000001%,100%{opacity:0}}@keyframes k1{0%,11.42%{opacity:0}11.43%,94.29%{opacity:1}94.69000000000001%,100%{opacity:0}}@keyframes k2{0%,21.419999999999998%{opacity:0}21.43%,94.29%{opacity:1}94.69000000000001%,100%{opacity:0}}@keyframes k3{0%,27.13%{opacity:0}27.14%,94.29%{opacity:1}94.69000000000001%,100%{opacity:0}}@keyframes k4{0%,37.13%{opacity:0}37.14%,94.29%{opacity:1}94.69000000000001%,100%{opacity:0}}@keyframes k5{0%,51.42%{opacity:0}51.43%,94.29%{opacity:1}94.69000000000001%,100%{opacity:0}}@keyframes k6{0%,59.99%{opacity:0}60.0%,94.29%{opacity:1}94.69000000000001%,100%{opacity:0}}@keyframes k7{0%,62.85%{opacity:0}62.86%,94.29%{opacity:1}94.69000000000001%,100%{opacity:0}}@keyframes k8{0%,65.69999999999999%{opacity:0}65.71%,94.29%{opacity:1}94.69000000000001%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.a{animation:none;opacity:1}}
+</style>
+<rect width="860" height="360" rx="14" fill="#161616"/>
+<rect width="860" height="38" rx="14" fill="#232323"/><rect y="24" width="860" height="14" fill="#232323"/>
+<circle cx="24" cy="19" r="6" fill="#ff5f57"/><circle cx="46" cy="19" r="6" fill="#febc2e"/><circle cx="68" cy="19" r="6" fill="#28c840"/>
+<text x="430" y="24" text-anchor="middle" style="font-size:13px;fill:#8a8a8a">install Slice</text>
+<g transform="translate(0,28)">
+<text class="a " style="animation-name:k0" x="30" y="50"><tspan class="d">$</tspan> git clone https://github.com/Pug-03/Slice ~/.claude/skills/slice</text>
+<text class="a d" style="animation-name:k1" x="30" y="80">Cloning into '/Users/you/.claude/skills/slice'...</text>
+<text class="a " style="animation-name:k2" x="30" y="120"><tspan class="d">$</tspan> ls ~/.claude/skills/slice</text>
+<text class="a " style="animation-name:k3" x="30" y="150">LICENSE&#160;&#160;README.md&#160;&#160;SKILL.md&#160;&#160;docs</text>
+<text class="a " style="animation-name:k4" x="30" y="190"><tspan class="ok">✓</tspan> installed. Restart your agent.</text>
+<text class="a " style="animation-name:k5" x="30" y="230"><tspan class="d">you ›</tspan>&#160;&#160;git commit and push</text>
+<text class="a " style="animation-name:k6" x="30" y="260"><tspan class="d">claude ›</tspan>&#160;&#160;1. feat(ui): add dark mode toggle</text>
+<text class="a " style="animation-name:k7" x="30" y="288">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;2. fix(api): handle empty response</text>
+<text class="a " style="animation-name:k8" x="30" y="316">&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;3. style: tweak button spacing</text>
+</g>
+</svg>
