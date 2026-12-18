@@ -19,7 +19,7 @@
 <p align="center">
   <sub>Works with</sub><br>
   <img alt="Claude Code: tested" src="https://img.shields.io/badge/Claude%20Code-tested-2ea043?style=flat-square">
-  <img alt="Codex: should work" src="https://img.shields.io/badge/Codex-should%20work-52525b?style=flat-square">
+  <img alt="Codex: tested, invoke with $slice" src="https://img.shields.io/badge/Codex-tested%20%C2%B7%20use%20%24slice-dfb317?style=flat-square">
   <img alt="GitHub Copilot: should work" src="https://img.shields.io/badge/GitHub%20Copilot-should%20work-52525b?style=flat-square">
   <img alt="Cursor: should work" src="https://img.shields.io/badge/Cursor-should%20work-52525b?style=flat-square">
   <img alt="Gemini CLI: should work" src="https://img.shields.io/badge/Gemini%20CLI-should%20work-52525b?style=flat-square"><br>
@@ -101,10 +101,12 @@ Pick the line for your agent:
 | Agent | Status | Command |
 |---|---|---|
 | **Claude Code** | Tested | `git clone https://github.com/Pug-03/Slice ~/.claude/skills/slice` |
-| **Codex** | Should work, untested | `git clone https://github.com/Pug-03/Slice ~/.agents/skills/slice` |
+| **Codex** | Tested, invoke with `$slice` | `git clone https://github.com/Pug-03/Slice ~/.agents/skills/slice` |
 | **GitHub Copilot** | Should work, untested | same as Codex |
 | **Cursor** | Should work, untested | same as Codex |
 | **Gemini CLI** | Should work, untested | same as Codex |
+
+**Codex note:** in my test Codex loaded Slice and followed it when asked with `$slice git commit and push`, but a bare "git commit and push" did not trigger it. Codex also has no earlier chat to read in a fresh `codex exec` run, so Slice falls back to grouping by the diff and says so.
 
 "Should work" means the tool documents support for the `SKILL.md` standard and reads `~/.agents/skills/`. Skill folders differ between tools and versions, so if your agent doesn't pick Slice up, check where it looks for skills. Test results and reports are welcome.
 
