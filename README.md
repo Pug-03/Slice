@@ -10,6 +10,8 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/Pug-03/Slice/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/Pug-03/Slice/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="https://github.com/Pug-03/Slice/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/Pug-03/Slice?style=flat-square&color=52525b"></a>
   <a href="LICENSE"><img alt="MIT" src="https://img.shields.io/badge/license-MIT-green?style=flat-square"></a>
   <img alt="Conventional Commits" src="https://img.shields.io/badge/commits-conventional-FE5196?style=flat-square">
 </p>
@@ -33,7 +35,9 @@
 </p>
 
 <p align="center">
-  <img src="docs/demo.svg" width="860" alt="Terminal animation: without Slice one commit named update files, with Slice a plan of three commits that are committed and pushed">
+  <img src="docs/demo.svg" width="860" alt="Terminal animation: without Slice one commit named update files; with Slice, a real Claude Code session where three requests become a two-commit plan, index.html is split by hunk, then committed and pushed">
+  <br>
+  <sub>The "with Slice" half replays a real Claude Code test session: the plan, hashes and result are its actual output; prompts are shortened.</sub>
 </p>
 
 ---
@@ -109,6 +113,19 @@ You can also call it directly with `$slice git commit and push`. A fresh `codex 
 
 "Should work" means the tool documents support for the `SKILL.md` standard and reads `~/.agents/skills/`. Skill folders differ between tools and versions, so if your agent doesn't pick Slice up, check where it looks for skills. Test results and reports are welcome.
 
+<details>
+<summary>Other installer: <code>npx skills</code> (third-party, untested)</summary>
+
+<br>
+
+[skills.sh](https://skills.sh) by Vercel installs Agent Skills from GitHub for many agents. Slice hasn't been tested with it yet:
+
+```bash
+npx skills add Pug-03/Slice -g
+```
+
+</details>
+
 ### 2. Restart your agent
 
 Open a new session so it loads the skill. Slice needs an agent that can see your conversation and run `git`.
@@ -128,6 +145,8 @@ Anywhere you have uncommitted work, say any of these:
 - `commit รายการแก้`
 
 Only want a commit? Say "commit" and Slice asks before pushing.
+
+**Every-request mode.** By default Slice merges tiny follow-ups ("make it blue") into the request they belong to. Want every single request as its own commit? Say `git commit and push every request` (or `แยกทุกคำสั่ง`). Slice remembers it for the rest of the conversation.
 
 ## Undo
 
@@ -160,7 +179,7 @@ The hook prints nothing and always exits successfully, so it can't block a promp
 
 ## Contributing
 
-Ideas and issues welcome. The whole skill is one readable file: [`SKILL.md`](SKILL.md).
+Ideas and issues welcome. The skill itself is one readable file, [`SKILL.md`](SKILL.md). Run the tests with `python3 -m unittest discover -s tests`. See the [CHANGELOG](CHANGELOG.md).
 
 ## License
 
