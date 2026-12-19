@@ -4,8 +4,6 @@
 
 <h1 align="center">Slice</h1>
 
-<p align="center"><sub>by <a href="https://github.com/Pug-03">Pug-03</a></sub></p>
-
 <p align="center">
   <b>Stop shipping one giant commit.</b><br>
   Say <i>"git commit and push"</i> and get one clean commit per thing you asked your AI agent to do.
