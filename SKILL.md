@@ -11,7 +11,7 @@ The user wants the git history to replay the conversation: every request they ma
 
 1. **Collect requests.** List each user request that changed files, in order: features, fixes, tweaks, "also add X", corrections. Skip pure questions. Two sources:
    - The conversation itself.
-   - The prompt log, if it exists: `$(git rev-parse --absolute-git-dir)/slice/prompts.jsonl` (one JSON object per line with `ts`, `session`, `prompt`). It is written by Slice's optional hook and survives compaction. Read only entries newer than the `ts` in `slice/last-run` next to it, if that file exists.
+   - The prompt log, if it exists: `$(git rev-parse --absolute-git-dir)/slice/prompts.jsonl` (one JSON object per line with `ts`, `session`, `prompt`). It is written by Slice's optional hook and survives compaction. Several sessions can share one repo, so find yours first: the newest entry is the commit request you are handling right now, and its `session` value is your session. Use only entries with that `session`, and only those newer than the `ts` in `slice/last-run-<session>` next to the log, if that file exists. Changes that no request in your session explains may come from another session: list them under "Leaving out" and ask, rather than committing someone else's work.
    If neither gives a usable history, group by logical change in the diff instead and say so in the plan.
 2. **Inspect the tree, overview first.** Start with `git status --porcelain` and `git diff --stat` (plus `git diff --cached --stat` if anything is staged) to see which files changed and by how much. Then read diffs only where you need them, one file at a time with `git diff -- <file>`:
    - Skip reading files whose owner is already clear from the conversation and that belong whole to one request.
@@ -31,13 +31,12 @@ The user wants the git history to replay the conversation: every request they ma
      Numbers come from the latest `list`; list again after each stage, since the rest renumber.
    - Part of a brand-new file (one diff hunk, so `stage` can't split it): `stage_hunks.py lines <file> 1-12 30-41` stages only those lines, numbered as in `cat -n`. Commit, then the rest shows up as an ordinary diff for later groups.
    - Never `git add -A`, `git add .` or `git commit -a`; they collapse everything back into one commit.
-7. **Verify.** `git status` should be clean apart from what you meant to leave out. Show `git log --oneline <start>..HEAD`.
+7. **Verify.** `git status` should be clean apart from what you meant to leave out. Show `git log --oneline <start>..HEAD`. If the prompt log exists, now write the current Unix time to `slice/last-run-<session>` next to it, so the next run of this session only reads newer prompts. Do this before pushing, so a failed push doesn't skip it.
 8. **Push safely** (only when the user asked to push; if they only asked to commit, ask first):
    - No upstream: `git push -u origin <branch>`.
    - Run `git fetch`. If the branch is behind its upstream, `git pull --rebase --autostash` first. On a conflict, stop, run `git rebase --abort`, and tell the user; do not resolve it silently.
    - On `main` or `master` in a repo whose history shows merged pull requests, warn before pushing and offer a new branch instead.
    - If the push is rejected (protected branch, hook), report the reason and offer a branch. Never force push.
-9. **Record the run.** If the prompt log exists, write the current Unix time to `slice/last-run` next to it, so the next run only reads newer prompts.
 
 ## Undo
 
