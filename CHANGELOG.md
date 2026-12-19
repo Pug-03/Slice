@@ -2,6 +2,15 @@
 
 All notable changes to Slice. Versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.0.2] - 2026-12-20
+
+### Fixed
+- Prompt log is safe with several sessions in one repo: Slice finds its own session from the newest log entry, reads only that session's prompts, and lists changes no request in the session explains under "Leaving out" instead of committing them. Tested with two Claude Code sessions in one repo: the other session's `about.html` was left out.
+- The run marker is now written per session (`slice/last-run-<session>`) and before pushing, so it is no longer skipped.
+
+### Tested
+- Every-request mode in a real Claude Code session: three requests, including a one-line "make it blue" tweak, became three commits and were pushed.
+
 ## [1.0.1] - 2026-12-19
 
 ### Changed
