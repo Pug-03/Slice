@@ -48,6 +48,8 @@ Aim for commits a reviewer would call "one idea each". Too many tiny commits is 
 - Keep a follow-up as its own commit when it changes direction or adds something new; the user wants those versions visible.
 - Typical session: 2 to 8 commits. Well beyond that, merge again before showing the plan.
 
+**Every-request mode.** If the user asks for it ("every request", "one commit per prompt", "don't merge", "แยกทุกคำสั่ง", "strict"), skip the merging above: each request that still leaves a change in the final diff gets its own commit, even a one-word tweak. A request whose change was fully overwritten later still cannot be committed on its own; say so in the plan. Remember the choice for the rest of the conversation.
+
 ## Plan format
 
 Compact, no explanation of the method:
