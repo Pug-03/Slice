@@ -2,6 +2,11 @@
 
 All notable changes to Slice. Versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.0.1] - 2026-12-19
+
+### Changed
+- Reads `git diff --stat` first and opens diffs one file at a time, only where needed. Lockfiles, generated, minified, vendored and binary files are never read in full. In a test with a 20,005-line `package-lock.json`, Slice ran one `git diff --stat` and never opened the lockfile, then still grouped it with the request that added the dependency.
+
 ## [1.0.0] - 2026-12-19
 
 First stable release.
