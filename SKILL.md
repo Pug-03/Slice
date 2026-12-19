@@ -13,7 +13,11 @@ The user wants the git history to replay the conversation: every request they ma
    - The conversation itself.
    - The prompt log, if it exists: `$(git rev-parse --absolute-git-dir)/slice/prompts.jsonl` (one JSON object per line with `ts`, `session`, `prompt`). It is written by Slice's optional hook and survives compaction. Read only entries newer than the `ts` in `slice/last-run` next to it, if that file exists.
    If neither gives a usable history, group by logical change in the diff instead and say so in the plan.
-2. **Inspect the tree.** `git status`, `git diff`, and untracked files. Also note the branch, its upstream, and `git log -n 20 --format=%s` for the repo's message style. If it is not a repo or has no commits, say so and stop.
+2. **Inspect the tree, overview first.** Start with `git status --porcelain` and `git diff --stat` (plus `git diff --cached --stat` if anything is staged) to see which files changed and by how much. Then read diffs only where you need them, one file at a time with `git diff -- <file>`:
+   - Skip reading files whose owner is already clear from the conversation and that belong whole to one request.
+   - Never read lockfiles, generated, minified, vendored or binary files in full (`package-lock.json`, `yarn.lock`, `*.min.js`, `dist/`, images); their `--stat` line is enough. Attach each to the request that caused it, usually the one that added the dependency or ran the build, or put it in a `chore:` group.
+   - For a very large file diff, read its hunk headers first (`stage_hunks.py list` or `git diff -U0`) before opening the full text.
+   This keeps a big session cheap and fast. Also note the branch, its upstream, and `git log -n 20 --format=%s` for the repo's message style. If it is not a repo or has no commits, say so and stop.
 3. **Map changes to requests.** Assign each file, or each hunk when one file serves several requests, to the request that caused it. The conversation is the source of truth; the diff verifies it. If a later request rewrote what an earlier one added, the final state can only be committed once: give it to the latest request and say so in the plan.
 4. **Show the plan and wait.** Use the compact format below. Mention unassigned changes, files you will leave out, and history you could not reconstruct. Do not commit until the user approves or edits the plan, because a wrong grouping is painful to fix afterwards.
 5. **Remember the starting point.** Before the first commit, run `git rev-parse HEAD` and keep the hash, so you can undo.
