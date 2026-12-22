@@ -1,6 +1,8 @@
 """Tests for Slice's helper scripts. Run: python3 -m unittest discover tests"""
 import json
 import os
+import re
+import shlex
 import subprocess
 import sys
 import tempfile
@@ -9,6 +11,7 @@ import unittest
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STAGE = os.path.join(ROOT, "scripts", "stage_hunks.py")
 HOOK = os.path.join(ROOT, "hooks", "log_prompt.py")
+SKILL = os.path.join(ROOT, "SKILL.md")
 
 
 def run(cwd, *args, stdin=None):
@@ -144,6 +147,43 @@ class PromptHook(unittest.TestCase):
         for payload in ("not json", "{}", json.dumps({"prompt": "x", "cwd": "/"})):
             res = self.hook(payload)
             self.assertEqual((res.returncode, res.stdout), (0, ""))
+
+
+class PersonalNotes(unittest.TestCase):
+    """Runs the exclude patterns and the tracked-file check exactly as SKILL.md gives them."""
+    PERSONAL = ["CLAUDE.local.md", "a/b/CLAUDE.local.md", "a/todo.local.md",
+                ".claude/settings.local.json", "a/.claude/settings.local.json"]
+    SHARED = ["CLAUDE.md", "a/local.md", ".claude/settings.json", "settings.local.json"]
+
+    def setUp(self):
+        with open(SKILL) as f:
+            self.rule = next((l for l in f if l.startswith("- **Personal AI notes**")), "")
+        self.assertTrue(self.rule, "SKILL.md has no personal notes rule")
+        self.r = Repo()
+        self.r.git("config", "core.excludesFile", os.devnull)
+        for name in self.PERSONAL + self.SHARED:
+            os.makedirs(os.path.dirname(os.path.join(self.r.path, name)), exist_ok=True)
+            self.r.write(name, "x\n")
+
+    def tearDown(self):
+        self.r.close()
+
+    def test_exclude_patterns_hide_only_personal_files(self):
+        patterns = re.search(r"add `([^`]+)` and `([^`]+)`", self.rule).groups()
+        common = self.r.git("rev-parse", "--git-common-dir").stdout.strip()
+        info = os.path.join(self.r.path, common, "info")
+        os.makedirs(info, exist_ok=True)
+        with open(os.path.join(info, "exclude"), "a") as f:
+            f.write("\n" + "\n".join(patterns) + "\n")
+        seen = self.r.git("ls-files", "--others", "--exclude-standard").stdout.split()
+        self.assertEqual(sorted(seen), sorted(self.SHARED))
+
+    def test_tracked_check_finds_only_personal_files(self):
+        command = shlex.split(re.search(r"`(git ls-files -- [^`]+)`", self.rule).group(1))
+        self.assertEqual(run(self.r.path, *command).stdout, "")
+        self.r.commit_all()
+        found = run(self.r.path, *command).stdout.split()
+        self.assertEqual(sorted(found), sorted(self.PERSONAL))
 
 
 if __name__ == "__main__":

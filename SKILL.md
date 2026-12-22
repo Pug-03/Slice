@@ -73,6 +73,7 @@ Match the repository. If most recent subjects follow Conventional Commits (`type
 ## Edge cases
 
 - **Secrets** (`.env`, keys, credentials, tokens): never stage them; list them under "Leaving out" and warn.
+- **Personal AI notes** (`CLAUDE.local.md` in any folder, `.claude/settings.local.json`, anything matching `*.local.md`): never stage them, same as secrets, even when git shows them. List them under "Leaving out" with the reason "personal notes, stays on this machine". `git status` can collapse a new folder into one line (`?? .claude/`), so list its files with `git ls-files --others --exclude-standard -- <folder>` and stage them by name, never the folder. Offer to add `*.local.md` and `**/.claude/settings.local.json` to `$(git rev-parse --git-common-dir)/info/exclude`, which is local and never pushed; edit `.gitignore` only if the user agrees. Check for tracked or already staged ones with `git ls-files -- '*.local.md' ':(glob)**/.claude/settings.local.json'`; if it prints any, warn the user and ask before doing anything with them. Never run `git rm --cached` without asking.
 - **Changes from no request** (formatter noise, generated files, lockfile churn): a separate `chore:` commit, or ask whether to leave them out.
 - **Binary files:** whole file only; `stage_hunks.py` refuses them.
 - **Already-staged changes when you start:** include them in the plan; ask if their grouping is unclear.

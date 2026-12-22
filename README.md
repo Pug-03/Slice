@@ -174,6 +174,7 @@ The hook prints nothing and always exits successfully, so it can't block a promp
 
 - **It reads your chat.** If history is lost and the optional hook is off, Slice falls back to grouping by the diff and tells you.
 - **Later requests can overwrite earlier ones.** A file can only be committed once, in its final state. The plan shows where it landed.
+- **Personal AI notes stay on your machine.** Slice never commits `CLAUDE.local.md`, `.claude/settings.local.json` or any `*.local.md`, and asks first if git already tracks one.
 - **Messages match your repo.** English [Conventional Commits](https://www.conventionalcommits.org/) by default; otherwise the style your history already uses.
 - **Needs `python3`** for the hunk helper. Most macOS and Linux machines have it.
 
