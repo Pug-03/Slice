@@ -2,6 +2,12 @@
 
 All notable changes to Slice. Versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.1.0] - 2026-12-22
+
+### Added
+- Personal AI notes (`CLAUDE.local.md` in any folder, `.claude/settings.local.json`, `*.local.md`) are never staged and are listed under "Leaving out". Slice offers to hide them through the local `info/exclude` file, touches `.gitignore` only if you agree, and asks before doing anything with one git already tracks.
+- Tests that run the exclude patterns and the tracked-file check from `SKILL.md` against a real repo.
+
 ## [1.0.2] - 2026-12-20
 
 ### Fixed
