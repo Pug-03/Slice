@@ -176,6 +176,7 @@ The hook prints nothing and always exits successfully, so it can't block a promp
 - **Later requests can overwrite earlier ones.** A file can only be committed once, in its final state. The plan shows where it landed.
 - **Personal AI notes stay on your machine.** Slice never commits `CLAUDE.local.md`, `.claude/settings.local.json` or any `*.local.md`, and asks first if git already tracks one.
 - **Messages match your repo.** English [Conventional Commits](https://www.conventionalcommits.org/) by default; otherwise the style your history already uses.
+- **Closing the chat?** [Relay](https://github.com/Pug-03/Relay), Slice's sibling, saves what the next Claude Code chat needs to `CLAUDE.local.md`, which Slice never commits.
 - **Needs `python3`** for the hunk helper. Most macOS and Linux machines have it.
 
 ## Contributing
